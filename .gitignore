@@ -1,0 +1,9 @@
+# Nunca subir claves, tokens ni datos personales
+.env
+Token.txt
+Datos.json
+*.token
+# Capturas de revisión (contienen datos reales) y archivos temporales de Impeccable
+.impeccable/review/
+.impeccable/questions/
+.impeccable/live/

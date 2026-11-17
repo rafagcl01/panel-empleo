@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-17T12:00:00Z",
+  "title": "Design System: Panel de búsqueda de empleo",
+  "extensions": {
+    "themes": {
+      "default": "dark",
+      "switch": ":root[data-theme=\"light\"], toggled by header button, persisted in localStorage key panel-empleo-tema"
+    },
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Violet Black", "cssVar": "--bg", "light": "#f5f4f8", "tonalRamp": ["#0b0a0f", "#131218", "#1c1b22", "#2a2932", "#45434f", "#75737f", "#c9c8d0", "#f5f4f8"] },
+      "panel": { "role": "neutral", "displayName": "Panel", "cssVar": "--panel", "light": "#ffffff" },
+      "raise": { "role": "neutral", "displayName": "Raise", "cssVar": "--raise", "light": "#efeef4" },
+      "field": { "role": "neutral", "displayName": "Field", "cssVar": "--field", "light": "#fbfbfd" },
+      "ink": { "role": "neutral", "displayName": "Ink", "cssVar": "--ink", "light": "#18171d" },
+      "muted": { "role": "neutral", "displayName": "Muted", "cssVar": "--muted", "light": "#5d5c69" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "cssVar": "--line", "light": "rgba(30,15,60,.09)" },
+      "hairline-strong": { "role": "neutral", "displayName": "Strong Hairline", "cssVar": "--line2", "light": "rgba(30,15,60,.16)" },
+      "hover-wash": { "role": "neutral", "displayName": "Hover Wash", "cssVar": "--hover", "light": "rgba(30,15,60,.04)" },
+      "select-wash": { "role": "neutral", "displayName": "Select Wash", "cssVar": "--sel", "light": "rgba(30,15,60,.055)" },
+      "coral": { "role": "primary", "displayName": "Launcher Coral", "cssVar": "--accent", "light": "#ff7a6b", "lightDisplayName": "Salmon Coral", "tonalRamp": ["#3a0c10", "#6e1a1f", "#b23a2e", "#d63c42", "#ff6363", "#ff7a6b", "#ffb8b0", "#ffe6e2"] },
+      "coral-ink": { "role": "primary", "displayName": "Coral Ink", "cssVar": "--accent-ink", "light": "#2a0d0a" },
+      "coral-text": { "role": "primary", "displayName": "Coral Text", "cssVar": "--accent-text", "light": "#b23a2e" },
+      "coral-soft": { "role": "primary", "displayName": "Coral Wash", "cssVar": "--soft", "light": "rgba(255,122,107,.15)" },
+      "violet": { "role": "secondary", "displayName": "Launcher Violet", "cssVar": "--violet", "light": "#7c3aed", "tonalRamp": ["#1e1240", "#3b2378", "#5b34c0", "#7c3aed", "#a78bfa", "#c4b5fd", "#ddd6fe", "#f3f0ff"] },
+      "violet-text": { "role": "secondary", "displayName": "Violet Text", "cssVar": "--purple", "light": "#6d28d9" },
+      "fit-green": { "role": "tertiary", "displayName": "Fit Green", "cssVar": "--ok", "light": "#166534", "lightNote": "4.5:1 on its own 14% wash" },
+      "fit-amber": { "role": "tertiary", "displayName": "Fit Amber", "cssVar": "--warn", "light": "#92400e", "lightNote": "4.5:1 on its own 14% wash" },
+      "fit-rose": { "role": "tertiary", "displayName": "Fit Rose", "cssVar": "--bad", "light": "#be123c" },
+      "info-blue": { "role": "tertiary", "displayName": "Info Blue", "cssVar": "--blue", "light": "#1d4ed8", "lightNote": "4.5:1 on its own 14% wash" },
+      "remote-teal": { "role": "tertiary", "displayName": "Remote Teal", "cssVar": "--teal", "light": "#115e59", "lightNote": "4.5:1 on its own 14% wash" }
+    },
+    "typographyMeta": {
+      "greeting": { "displayName": "Greeting", "purpose": "Inicio greeting only, at 700px and wider; a caption above the offers panel, which leads." },
+      "greeting-mobile": { "displayName": "Greeting (mobile)", "purpose": "Inicio greeting under 700px." },
+      "headline": { "displayName": "Page Title", "purpose": "Page titles on the secondary tabs, on the ground outside any card." },
+      "state-title": { "displayName": "State Title", "purpose": "Inbox-zero \"Todo revisado\" title only." },
+      "dialog-title": { "displayName": "Dialog Title", "purpose": "Decision dialog titles and the offer modal heading." },
+      "home-panel-title": { "displayName": "Home Panel Title", "purpose": "\"Ofertas de hoy\" header on Inicio; its explanation lives in a title tooltip." },
+      "empty-title": { "displayName": "Empty Title", "purpose": "Empty-state titles inside list panels." },
+      "palette-input": { "displayName": "Palette Input", "purpose": "Command palette input; 16px also prevents mobile zoom." },
+      "title": { "displayName": "Panel Title", "purpose": "Panel and collapsible section headers, Mi perfil group headings; in-card sub-headings and modal summaries at 14px/600." },
+      "body": { "displayName": "Body", "purpose": "Default text; Inter variable 400..700 with cv11 and ss01." },
+      "body-secondary": { "displayName": "Secondary", "purpose": "Row subtitles, chips, palette subtitles, placeholder line; panel subtitles and header hint at 12.5px." },
+      "label": { "displayName": "Label", "purpose": "Form labels, status line; pills at 550." },
+      "column-label": { "displayName": "Column Label", "purpose": "Uppercase list column headers and palette group headers only." },
+      "kbd": { "displayName": "Kbd", "purpose": "Keyboard shortcut chips." }
+    },
+    "shadows": [
+      { "name": "rest", "value": "0 1px 2px rgba(0,0,0,.4)", "light": "0 1px 2px rgba(30,15,60,.08)", "purpose": "Cards and panels on the page." },
+      { "name": "float", "value": "0 18px 50px -18px rgba(0,0,0,.75)", "light": "0 18px 50px -20px rgba(30,15,60,.28)", "purpose": "Modals, decision dialog, command palette, toast." },
+      { "name": "selected-ring", "value": "inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent)", "purpose": "Selected home row, with a 9% coral wash." },
+      { "name": "input-focus", "value": "0 0 0 3px var(--soft)", "purpose": "Input focus halo with a 70% coral border." },
+      { "name": "page-glow", "value": "radial-gradient(45% 70% at 24% 18%, var(--glow1), transparent 72%), radial-gradient(42% 70% at 74% 8%, var(--glow2), transparent 72%)", "purpose": "Single atmospheric glow behind the top 520px of the page." },
+      { "name": "header-glass", "value": "background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(16px) saturate(1.4)", "purpose": "Sticky top bar." },
+      { "name": "brand-gradient", "value": "linear-gradient(135deg, #ff6363, var(--violet))", "purpose": "Logo mark (135deg) and match meter fill (90deg)." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "Palette entry (220ms), tab entry (220ms), toast entry (250ms), section caret rotation (200ms), check draw." },
+      { "name": "state", "value": "150ms", "purpose": "Colour, background and border transitions on controls; rows use 120ms." },
+      { "name": "tab-enter", "value": "220ms, opacity 0 + translateY(4px) to rest", "purpose": "New tab section fades in on switch." },
+      { "name": "row-exit", "value": "180ms ease-out, opacity 0 + translateX(14px)", "purpose": "Acted-on row slides out before re-render; skipped instantly under reduced motion." },
+      { "name": "check-draw", "value": "stroke-dashoffset: circle 500ms, tick 350ms after 350ms delay", "purpose": "Inbox-zero check; final state visible without animation." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce disables all animation and transition", "purpose": "Accessibility floor; JS also skips the row-exit delay." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "700px" },
+      { "name": "list-collapse", "value": "980px" },
+      { "name": "container", "value": "1180px" }
+    ],
+    "listGrids": {
+      "candidaturas": "minmax(0,2.4fr) minmax(0,1.4fr) 100px 100px 100px 170px 40px (name | lugar | modalidad | fecha | encaje | estado | link); without fit values the encaje column drops",
+      "radar": "minmax(0,2.4fr) 100px minmax(0,1.3fr) 100px 90px 240px (name | encaje | lugar | modalidad | fecha | actions)"
+    },
+    "icons": {
+      "grid": "24px viewBox, rendered at 16px (17px in theme toggle)",
+      "stroke": "currentColor, width 1.8, round caps and joins, fill none",
+      "set": ["ext", "search", "sun", "moon", "x", "chev", "mail", "arrow", "plus", "check"],
+      "exception": "Inbox-zero check: 56px viewBox, 2.4 stroke"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Coral action button; may carry a trailing kbd chip.",
+      "html": "<button class=\"ds-btn\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>Me interesa <kbd class=\"ds-kbd-in\">S</kbd></button>",
+      "css": ".ds-btn{background:var(--accent,#ff6363);color:var(--accent-ink,#1d0a0c);border:1px solid transparent;padding:7px 13px;border-radius:8px;cursor:pointer;font:600 14px/1.5 Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;transition:filter .15s}.ds-btn:hover{filter:brightness(1.08)}.ds-btn:focus-visible{outline:2px solid var(--accent,#ff6363);outline-offset:2px}.ds-kbd-in{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;border-radius:5px;border:1px solid color-mix(in srgb,var(--accent-ink,#1d0a0c) 30%,transparent);background:transparent;color:inherit;font:500 10.5px/1 Inter,system-ui,sans-serif;margin-left:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Raised neutral button for non-primary actions and the safe dialog option.",
+      "html": "<button class=\"ds-btn-sec\">Ya aplicada</button>",
+      "css": ".ds-btn-sec{background:var(--raise,#1c1b22);color:var(--ink,#ececf1);border:1px solid var(--line2,rgba(255,255,255,.13));padding:7px 13px;border-radius:8px;cursor:pointer;font:500 14px/1.5 Inter,system-ui,sans-serif;transition:border-color .15s}.ds-btn-sec:hover{border-color:color-mix(in srgb,var(--ink,#ececf1) 30%,transparent)}.ds-btn-sec:focus-visible{outline:2px solid var(--accent,#ff6363);outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Reversible destructive action, muted until hover.",
+      "html": "<button class=\"ds-btn-ghost\">Descartar</button>",
+      "css": ".ds-btn-ghost{background:transparent;border:1px solid transparent;color:var(--muted,#9c9ba8);padding:7px 13px;border-radius:8px;cursor:pointer;font:500 14px/1.5 Inter,system-ui,sans-serif;transition:background .15s,color .15s}.ds-btn-ghost:hover{color:var(--bad,#fb7185);background:var(--hover,rgba(255,255,255,.045))}.ds-btn-ghost:focus-visible{outline:2px solid var(--accent,#ff6363);outline-offset:2px}"
+    },
+    {
+      "name": "Decision Dialog",
+      "kind": "custom",
+      "refersTo": "decision-dialog",
+      "description": "Replaces confirm(): outcome-named buttons, safe option secondary and focused, danger outline for options that destroy or overwrite data.",
+      "html": "<div class=\"ds-dlg\" role=\"alertdialog\"><h2 class=\"ds-dlgt\">¿Reemplazar todos tus datos?</h2><p class=\"ds-dlgd\">Tus candidaturas, ofertas y perfil actuales se sustituirán por los del archivo. Esto no se puede deshacer.</p><div class=\"ds-dlgb\"><button class=\"ds-dsec\">Cancelar</button><button class=\"ds-danger\">Reemplazar mis datos</button></div></div>",
+      "css": ".ds-dlg{width:480px;background:var(--panel,#131218);border:1px solid var(--line2,rgba(255,255,255,.13));border-radius:16px;padding:22px;box-shadow:0 18px 50px -18px rgba(0,0,0,.75);font:400 14px/1.5 Inter,system-ui,sans-serif;color:var(--ink,#ececf1)}.ds-dlgt{margin:0 0 8px;font-size:18px;font-weight:650}.ds-dlgd{margin:0;color:var(--muted,#9c9ba8)}.ds-dlgb{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}.ds-dsec,.ds-danger{padding:7px 13px;border-radius:8px;cursor:pointer;font:500 14px/1.5 Inter,system-ui,sans-serif;transition:border-color .15s,background .15s}.ds-dsec{background:var(--raise,#1c1b22);color:var(--ink,#ececf1);border:1px solid var(--line2,rgba(255,255,255,.13))}.ds-dsec:hover{border-color:color-mix(in srgb,var(--ink,#ececf1) 30%,transparent)}.ds-danger{background:transparent;color:var(--bad,#fb7185);border:1px solid color-mix(in srgb,var(--bad,#fb7185) 55%,transparent);font-weight:600}.ds-danger:hover{background:color-mix(in srgb,var(--bad,#fb7185) 10%,transparent)}.ds-dsec:focus-visible,.ds-danger:focus-visible{outline:2px solid var(--accent,#ff6363);outline-offset:2px}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Field-filled input with coral focus halo.",
+      "html": "<input class=\"ds-input\" placeholder=\"Buscar empresa o puesto\">",
+      "css": ".ds-input{background:var(--field,#0f0e14);color:var(--ink,#ececf1);border:1px solid var(--line2,rgba(255,255,255,.13));border-radius:8px;padding:8px 10px;font:400 14px/1.5 Inter,system-ui,sans-serif;width:260px;transition:border-color .15s,box-shadow .15s}.ds-input::placeholder{color:var(--muted,#9c9ba8)}.ds-input:focus{outline:none;border-color:color-mix(in srgb,var(--accent,#ff6363) 70%,transparent);box-shadow:0 0 0 3px var(--soft,rgba(255,99,99,.11))}"
+    },
+    {
+      "name": "Tab Nav",
+      "kind": "nav",
+      "refersTo": "nav-tab",
+      "description": "Top bar tabs; active tab raised with an inset hairline ring; quiet amber-dot hint when there is no cloud copy.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-tab on\">Inicio</button><button class=\"ds-tab\">Candidaturas</button><button class=\"ds-tab\">Radar</button><button class=\"ds-tab\">Mi perfil</button><button class=\"ds-tab\">Agente</button><button class=\"ds-tab\">Ajustes</button><button class=\"ds-hint\"><i></i>Sin copia en la nube · <u>Conectar</u></button></nav>",
+      "css": ".ds-nav{display:flex;gap:2px;align-items:center}.ds-tab{background:none;border:0;color:var(--muted,#9c9ba8);padding:6px 11px;border-radius:8px;cursor:pointer;font:500 14px/1.5 Inter,system-ui,sans-serif;transition:background .15s,color .15s}.ds-tab:hover{color:var(--ink,#ececf1);background:var(--hover,rgba(255,255,255,.045))}.ds-tab.on{background:var(--raise,#1c1b22);color:var(--ink,#ececf1);box-shadow:0 0 0 1px var(--line,rgba(255,255,255,.075)) inset}.ds-tab:focus-visible,.ds-hint:focus-visible{outline:2px solid var(--accent,#ff6363);outline-offset:2px}.ds-hint{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:4px 6px;border-radius:7px;font:400 12.5px/1.5 Inter,system-ui,sans-serif;color:var(--muted,#9c9ba8);cursor:pointer;transition:background .15s,color .15s}.ds-hint:hover{color:var(--ink,#ececf1);background:var(--hover,rgba(255,255,255,.045))}.ds-hint i{display:block;width:6px;height:6px;border-radius:50%;background:var(--warn,#fbbf24)}.ds-hint u{text-underline-offset:3px}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filter chip; selected state in coral wash.",
+      "html": "<div style=\"display:flex;gap:6px\"><button class=\"ds-chip on\">Me interesan</button><button class=\"ds-chip\">España o remoto</button><button class=\"ds-chip\">Prácticas</button></div>",
+      "css": ".ds-chip{background:var(--raise,#1c1b22);border:1px solid var(--line,rgba(255,255,255,.075));border-radius:8px;padding:5px 11px;cursor:pointer;font:500 13px/1.5 Inter,system-ui,sans-serif;color:var(--muted,#9c9ba8);transition:color .15s,border-color .15s,background .15s}.ds-chip:hover{color:var(--ink,#ececf1)}.ds-chip.on{background:var(--soft,rgba(255,99,99,.11));color:var(--accent-text,#ff8a8a);border-color:color-mix(in srgb,var(--accent,#ff6363) 45%,transparent)}.ds-chip:focus-visible{outline:2px solid var(--accent,#ff6363);outline-offset:2px}"
+    },
+    {
+      "name": "Status Pills",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "Same-hue text on a 14% wash (4.5:1 in both themes); the waiting state is neutral; the default Presencial modality is plain muted text; fit pills carry an explanatory tooltip.",
+      "html": "<span class=\"ds-pill ok\" title=\"Encaje probable: cumples casi todo lo que piden\">Probable</span> <span class=\"ds-pill warn\" title=\"Encaje medio: cumples parte; revisa qué te falta\">Medio</span> <span class=\"ds-pill bad\" title=\"Encaje bajo: piden bastante que aún no tienes\">Poco</span> <span class=\"ds-pill\">Me interesa</span> <span class=\"ds-pill neutral\">Sin respuesta</span> <span class=\"ds-pill plain\">Presencial</span>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;font:550 12px/1.5 Inter,system-ui,sans-serif;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--violet,#a78bfa) 14%,transparent);color:var(--purple,#c4b5fd)}.ds-pill.ok{background:color-mix(in srgb,var(--ok,#4ade80) 14%,transparent);color:var(--ok,#4ade80)}.ds-pill.warn{background:color-mix(in srgb,var(--warn,#fbbf24) 14%,transparent);color:var(--warn,#fbbf24)}.ds-pill.bad{background:color-mix(in srgb,var(--bad,#fb7185) 14%,transparent);color:var(--bad,#fb7185)}.ds-pill.neutral{background:var(--raise,#1c1b22);color:var(--muted,#9c9ba8);font-weight:500}.ds-pill.plain{background:transparent;color:var(--muted,#9c9ba8);font-weight:500;padding-left:0}"
+    },
+    {
+      "name": "Selected Offer Row",
+      "kind": "card",
+      "refersTo": "list-row",
+      "description": "Home listbox row with company tile; only the selected row is coral-lit and shows its actions (Abrir as an ink ghost link, then the decision buttons). The count badge is neutral at zero.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-ph\">Ofertas de hoy <span class=\"ds-count\">2</span></div><div class=\"ds-row sel\"><span class=\"ds-tile\" style=\"--h:12\">F</span><div class=\"ds-rmain\"><b>Frontier Developments</b><span>Cambridge, Reino Unido · Híbrido</span></div><div class=\"ds-acts\"><a class=\"ds-open\" href=\"#\">Abrir <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5\"/></svg></a><button class=\"ds-sbtn\">Me interesa</button></div></div><div class=\"ds-row\"><span class=\"ds-tile\" style=\"--h:210\">A</span><div class=\"ds-rmain\"><b>Arscade</b><span>Madrid, España · Presencial</span></div><div class=\"ds-acts\"><a class=\"ds-open\" href=\"#\">Abrir</a><button class=\"ds-sbtn\">Me interesa</button></div></div><div class=\"ds-actbar\"><span><kbd class=\"ds-kbd\">S</kbd> Me interesa</span><span><kbd class=\"ds-kbd\">E</kbd> Descartar</span></div></div>",
+      "css": ".ds-panel{background:var(--panel,#131218);border:1px solid var(--line,rgba(255,255,255,.075));border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.4);font:400 14px/1.5 Inter,system-ui,sans-serif;color:var(--ink,#ececf1);width:520px}.ds-ph{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line,rgba(255,255,255,.075));font-size:17px;font-weight:650;letter-spacing:-.01em}.ds-count{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;border-radius:99px;background:var(--accent,#ff6363);color:var(--accent-ink,#1d0a0c);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:0}.ds-count.zero0{background:var(--raise,#1c1b22);color:var(--muted,#9c9ba8)}.ds-row{display:flex;gap:14px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line,rgba(255,255,255,.075));cursor:pointer;transition:background .12s}.ds-row:hover{background:var(--hover,rgba(255,255,255,.045))}.ds-row.sel{background:color-mix(in srgb,var(--accent,#ff6363) 9%,var(--panel,#131218));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent,#ff6363) 45%,transparent)}.ds-rmain{flex:1;min-width:0}.ds-rmain b{display:block;font-weight:600}.ds-rmain span{display:block;color:var(--muted,#9c9ba8);font-size:13px}.ds-acts{display:flex;gap:6px;align-items:center}.ds-row:not(.sel) .ds-acts{visibility:hidden}.ds-open{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;text-decoration:none;color:var(--ink,#ececf1);padding:4px 6px;border-radius:7px}.ds-open:hover{color:var(--accent-text,#ff8a8a);background:var(--hover,rgba(255,255,255,.045))}.ds-sbtn{background:var(--accent,#ff6363);color:var(--accent-ink,#1d0a0c);border:0;padding:4px 9px;border-radius:7px;font:600 13px/1.5 Inter,system-ui,sans-serif;cursor:pointer}.ds-open:focus-visible,.ds-sbtn:focus-visible{outline:2px solid var(--accent,#ff6363);outline-offset:2px}.ds-tile{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;font-weight:650;background:hsl(var(--h) 70% 60% / .16);color:hsl(var(--h) 75% 72%);box-shadow:0 0 0 1px hsl(var(--h) 70% 60% / .22) inset}.ds-actbar{display:flex;gap:18px;padding:9px 18px;background:color-mix(in srgb,var(--raise,#1c1b22) 55%,transparent);font-size:12.5px;color:var(--muted,#9c9ba8)}.ds-kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:5px;background:var(--raise,#1c1b22);border:1px solid var(--line2,rgba(255,255,255,.13));box-shadow:0 1px 0 var(--line2,rgba(255,255,255,.13));font:500 11px/1 Inter,system-ui,sans-serif;margin-right:3px}"
+    },
+    {
+      "name": "Inbox Zero",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Cleared-list reward: drawn green check, 20px title, neutral tally pills, link to liked offers.",
+      "html": "<div class=\"ds-zero\"><svg width=\"56\" height=\"56\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"28\" cy=\"28\" r=\"24\"/><path d=\"m18 29 7 7 13-15\"/></svg><b>Todo revisado</b><p>Bandeja vacía. Lo que has decidido hoy:</p><div class=\"ds-tally\"><span>3 guardadas</span><span>1 aplicada</span><span>4 descartadas</span></div><p class=\"ds-next\"><a href=\"#\">Ver las 3 que te interesan</a></p></div>",
+      "css": ".ds-zero{width:420px;padding:40px 18px 34px;text-align:center;background:var(--panel,#131218);border:1px solid var(--line,rgba(255,255,255,.075));border-radius:16px;font:400 14px/1.5 Inter,system-ui,sans-serif;color:var(--ink,#ececf1)}.ds-zero svg{display:block;margin:0 auto 12px;color:var(--ok,#4ade80)}.ds-zero circle{stroke-dasharray:151;animation:dsC .5s cubic-bezier(.16,1,.3,1) both}.ds-zero path{stroke-dasharray:30;animation:dsP .35s .35s cubic-bezier(.16,1,.3,1) both}@keyframes dsC{from{stroke-dashoffset:151}to{stroke-dashoffset:0}}@keyframes dsP{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}.ds-zero b{display:block;font-size:20px;font-weight:650;letter-spacing:-.01em;margin-bottom:4px}.ds-zero p{margin:0;color:var(--muted,#9c9ba8)}.ds-tally{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}.ds-tally span{font:500 12px/1.5 Inter,system-ui,sans-serif;padding:2px 8px;border-radius:6px;background:var(--raise,#1c1b22);color:var(--muted,#9c9ba8)}.ds-zero .ds-next{margin-top:14px}.ds-next a{font-size:13px;font-weight:500;text-decoration:none;color:var(--accent-text,#ff8a8a)}.ds-next a:hover{text-decoration:underline}@media (prefers-reduced-motion:reduce){.ds-zero *{animation:none!important}}"
+    },
+    {
+      "name": "Command Palette",
+      "kind": "custom",
+      "refersTo": "command-palette",
+      "description": "Ctrl+K launcher: borderless input over grouped items with tiles or command icons.",
+      "html": "<div class=\"ds-pal\"><div class=\"ds-palin\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input placeholder=\"Buscar empresa…\"></div><div class=\"ds-pallist\"><div class=\"ds-palsec\">Acciones</div><button class=\"ds-palit on\"><span class=\"ds-cmdic\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg></span><b>Nueva candidatura</b></button><div class=\"ds-palsec\">Empresas</div><button class=\"ds-palit\"><b>Kraken Studios</b><small>Madrid</small></button></div></div>",
+      "css": ".ds-pal{width:480px;background:var(--panel,#131218);border:1px solid var(--line2,rgba(255,255,255,.13));border-radius:16px;box-shadow:0 18px 50px -18px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.2);overflow:hidden;font:400 14px/1.5 Inter,system-ui,sans-serif;color:var(--ink,#ececf1)}.ds-palin{display:flex;align-items:center;gap:10px;padding:0 14px 0 16px;border-bottom:1px solid var(--line,rgba(255,255,255,.075));color:var(--muted,#9c9ba8)}.ds-palin input{flex:1;border:0;background:none;padding:16px 0;font:400 16px Inter,system-ui,sans-serif;color:var(--ink,#ececf1);outline:none}.ds-pallist{padding:6px}.ds-palsec{padding:8px 10px 4px;font-size:11.5px;color:var(--muted,#9c9ba8);text-transform:uppercase;letter-spacing:.06em;font-weight:500}.ds-palit{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border:0;background:none;border-radius:10px;cursor:pointer;text-align:left;color:inherit;font:inherit}.ds-palit b{flex:1;font-weight:600}.ds-palit small{font-size:12px;color:var(--muted,#9c9ba8)}.ds-cmdic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--raise,#1c1b22);color:var(--muted,#9c9ba8);box-shadow:0 0 0 1px var(--line,rgba(255,255,255,.075)) inset}.ds-palit.on,.ds-palit:hover{background:var(--sel,rgba(255,255,255,.06))}.ds-palit:focus-visible{outline:2px solid var(--accent,#ff6363);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Morning Launcher",
+    "overview": "The panel behaves like a launcher, not a dashboard. It is a list you clear from the keyboard: one row selected, one coral light on it, S / A / E to decide, Ctrl+K to jump anywhere. Every screen is stacked rows inside raised panels on a near-black, violet-tinted ground, separated by 1px light hairlines rather than heavy borders or card grids.\n\nDensity is compact (14px body, 12px rows of padding on 18px gutters) and the surface is quiet: the only atmosphere is a single soft coral-and-violet glow behind the top of the viewport. Colour is spent on meaning: coral for the action and the selection, violet for its partner role, and green / amber / rose for how well an offer fits. Dark is the default theme; a light theme mirrors every token and is remembered per browser. Clearing the list ends in a quiet reward, not a blank: a drawn green check and today's tally.\n\nThe world explicitly refuses the default admin template: no big metric cards, no bordered grid of cards as the home view, no generic blue accent.",
+    "keyCharacteristics": [
+      "Near-black violet ground with three tonal layers (ground, panel, raise) and translucent white hairlines.",
+      "One coral action colour; selection is a coral wash plus a coral inset ring.",
+      "Keyboard chips (kbd) appear wherever a shortcut exists: buttons, action bars, the search trigger.",
+      "Company identity is an initial on a hue derived from the company name.",
+      "Authored 24px-grid stroke icons at 1.8 stroke width; no icon fonts, no glyph icons.",
+      "Dark default, full light mirror via `data-theme=\"light\"`.",
+      "Irreversible choices go through a named-button decision dialog whose default is the safe option."
+    ],
+    "rules": [
+      { "name": "The One Coral Light Rule", "body": "In any list, exactly one row carries coral: the selected one. On Inicio only the selected row shows its actions at all (hidden on the others, removed under 700px); Radar's \"Ya aplicada\" and external-link icon stay neutral until their row is hovered or focused; the \"ver más\" link is ink until hovered; the count badge goes neutral at zero. Coral only lights the row being acted on.", "section": "colors" },
+      { "name": "The Wash, Not Fill Rule", "body": "Status and category colours appear as same-hue text on a 14% `color-mix` wash, and must read at 4.5:1 on that wash in both themes. Solid fills belong to coral alone (primary button, count badge, user chat bubble). Destructive actions use rose as text or outline, never as fill.", "section": "colors" },
+      { "name": "The Calm Default Rule", "body": "The normal waiting state carries no colour: \"Sin respuesta\" and unrated fit render as neutral raise/muted, not amber, and the default \"Presencial\" modality is plain muted text with no wash at all. Colour appears only when something has actually happened or differs from the default.", "section": "colors" },
+      { "name": "The Mirrored Theme Rule", "body": "Every colour is a custom property defined twice: dark on `:root`, light on `:root[data-theme=\"light\"]`. New surfaces use the variables, never literal hex.", "section": "colors" },
+      { "name": "The Panel Leads Rule", "body": "On Inicio the offers panel is the first thing read; the greeting above it is a 28px caption, never the largest-feeling element on the screen.", "section": "typography" },
+      { "name": "The Tabular Count Rule", "body": "Dates, counts, stat numbers and badges use `font-variant-numeric: tabular-nums` so columns of numbers never jitter.", "section": "typography" },
+      { "name": "The Uppercase Is For Columns Rule", "body": "Uppercase tracking appears only on list column headers, the command palette's group headers (which act as column headers for its list), and the small \"HOY\" badge. Section, panel, dialog and state titles stay sentence case.", "section": "typography" },
+      { "name": "The Float Only When Floating Rule", "body": "The large shadow is reserved for overlays (modal, dialog, palette, toast). In-page surfaces get the rest shadow or none.", "section": "elevation" },
+      { "name": "The One Glow Rule", "body": "The coral-violet glow lives once, behind the top of the viewport. Do not add glows to components.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use the custom properties (`--accent`, `--panel`, `--line` and friends) so both themes stay in sync.",
+      "Do keep exactly one coral-lit row per list and show the keys that act on it as kbd chips.",
+      "Do keep row-level links and icons muted or hidden until their row is selected, hovered or focused.",
+      "Do check that any coloured text reaches 4.5:1 on its own wash in both themes.",
+      "Do give every company a tile from the name hash instead of a logo or generic icon.",
+      "Do draw new icons on the 24px grid with 1.8 stroke, round caps and joins, `currentColor`, through the shared icon helper.",
+      "Do set tabular numerals on any number that sits in a column or badge.",
+      "Do route irreversible actions through the decision dialog with outcome-named buttons and the safe option focused.",
+      "Do respect `prefers-reduced-motion`; all transitions and animations switch off under it, and row exits complete instantly."
+    ],
+    "donts": [
+      "Don't build big metric cards or a bordered grid of cards as a home view; counts live in the segmented stats strip and the count badge.",
+      "Don't introduce a blue or second solid accent; coral is the only fill colour.",
+      "Don't use the large float shadow on in-page surfaces.",
+      "Don't use emoji, icon fonts or text glyphs as icons.",
+      "Don't add uppercase labels above titles; uppercase is for column and palette group headers only.",
+      "Don't colour a normal waiting state; \"no news\" is neutral.",
+      "Don't announce a system state with a full-bleed coloured band; a quiet header hint carries it."
+    ]
+  }
+}
