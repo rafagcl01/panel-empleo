@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo de estilos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Prototipo solo para comparar estilos: no forma parte del panel */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#2a2a2e;font-family:Inter,system-ui,sans-serif}
+.switch{position:sticky;top:0;z-index:10;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;padding:10px 16px;background:#18181b;border-bottom:1px solid #333}
+.switch button{font:inherit;font-size:14px;border:1px solid #444;background:none;color:#ccc;padding:7px 14px;border-radius:99px;cursor:pointer}
+.switch button.on{background:#fff;color:#111;border-color:#fff;font-weight:600}
+.switch .hint{color:#888;font-size:12px;margin-left:8px}
+.m{min-height:calc(100vh - 54px)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+
+/* ============ SUPERHUMAN: elegante, bandeja de correo de lujo ============ */
+.sh{background:#fbfaf7;color:#1b1b1f}
+.sh header{display:flex;align-items:center;gap:18px;padding:18px 0;flex-wrap:wrap}
+.sh .logo{font-family:"Instrument Serif",serif;font-size:24px}
+.sh nav{display:flex;gap:2px;margin-left:auto;background:#efede8;padding:3px;border-radius:10px;flex-wrap:wrap}
+.sh nav span{padding:6px 12px;border-radius:8px;font-size:14px;color:#77767c}
+.sh nav span.on{background:#fff;color:#1b1b1f;box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:500}
+.sh h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(36px,6vw,54px);margin:40px 0 4px;letter-spacing:-.01em}
+.sh h1 i{color:#7b61ff}
+.sh .sub{color:#77767c;margin-bottom:28px}
+.sh .box{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.05);overflow:hidden;margin-bottom:20px}
+.sh .boxh{display:flex;justify-content:space-between;align-items:baseline;padding:18px 22px 10px;flex-wrap:wrap;gap:6px}
+.sh .boxh b{font-size:15px;font-weight:600}
+.sh .boxh span{color:#9a99a0;font-size:13px}
+.sh .it{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 22px;border-top:1px solid #f1efea;position:relative;transition:background .15s}
+.sh .it:hover,.sh .it.sel{background:#f7f5ff}
+.sh .it.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#7b61ff}
+.sh .dot{width:9px;height:9px;border-radius:50%}
+.sh .dot.probable{background:#22a06b}.sh .dot.medio{background:#e2a03f}.sh .dot.poco{background:#e5484d}
+.sh .t{font-weight:600;font-size:15px}
+.sh .t em{font-style:normal;font-weight:400;color:#56555c}
+.sh .s{color:#9a99a0;font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh .today{font-size:11px;font-weight:600;color:#7b61ff;letter-spacing:.06em;margin-right:6px}
+.sh .acts{display:flex;gap:6px;align-items:center}
+.sh .acts button{border:1px solid #e6e3dc;background:#fff;border-radius:8px;padding:5px 10px;font-size:13px;color:#3b3a40;display:flex;gap:6px;align-items:center}
+.sh .acts button:hover{border-color:#7b61ff;color:#7b61ff}
+.sh kbd{font-family:Inter;font-size:11px;background:#f1efea;border-radius:4px;padding:1px 5px;color:#77767c}
+.sh .more{padding:14px 22px;border-top:1px solid #f1efea;font-size:14px;color:#7b61ff}
+.sh .keys{display:flex;gap:16px;flex-wrap:wrap;color:#9a99a0;font-size:13px;margin:-6px 0 28px 4px}
+.sh .zero{padding:56px 22px;text-align:center;background:linear-gradient(180deg,#fff 0%,#f4efff 60%,#ffe9e0 100%)}
+.sh .zero h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;margin:0}
+.sh .zero p{color:#77767c;margin:6px 0 0}
+.sh .mail{padding:18px 22px;color:#9a99a0;font-size:14px}
+.sh .chips{display:flex;gap:6px;flex-wrap:wrap;padding:6px 22px 14px}
+.sh .chip{padding:5px 12px;border-radius:99px;background:#f1efea;font-size:13px;color:#56555c}
+.sh .chip.on{background:#1b1b1f;color:#fff}
+.sh h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;margin:44px 0 12px}
+
+/* ============ TEENAGE ENGINEERING: industrial, mono, naranja ============ */
+.te{background:#e4e3de;color:#111;font-family:"IBM Plex Mono",monospace;font-size:14px}
+.te header{display:flex;align-items:stretch;border-bottom:2px solid #111;flex-wrap:wrap}
+.te .logo{padding:16px 18px;font-weight:700;letter-spacing:.04em;border-right:2px solid #111}
+.te nav{display:flex;flex-wrap:wrap;margin-left:auto}
+.te nav span{padding:16px 16px;border-left:1px solid #111;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+.te nav span.on{background:#111;color:#e4e3de}
+.te .hero{display:grid;grid-template-columns:1fr auto;align-items:end;border-bottom:2px solid #111;padding:28px 0 18px;gap:16px}
+.te .hero .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#555}
+.te .hero h1{font-size:clamp(22px,4vw,32px);margin:6px 0 0;font-weight:500;text-transform:uppercase}
+.te .big{font-size:clamp(64px,12vw,120px);line-height:.85;font-weight:700;color:#ff4f00;letter-spacing:-.04em}
+.te .sect{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #111;text-transform:uppercase;font-size:12px;letter-spacing:.08em;margin-top:26px;flex-wrap:wrap;gap:6px}
+.te .it{display:grid;grid-template-columns:44px minmax(0,1fr) 90px auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #111}
+.te .n{color:#888}
+.te .t{font-weight:700;text-transform:uppercase}
+.te .s{color:#555;font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.te .today{background:#ff4f00;color:#fff;font-size:10px;padding:1px 5px;margin-right:6px;font-weight:700}
+.te .fit{display:flex;gap:3px}
+.te .fit i{width:12px;height:12px;border:1.5px solid #111;display:block}
+.te .fit i.f{background:#ff4f00;border-color:#ff4f00}
+.te .acts{display:flex;gap:0}
+.te .acts button{border:1.5px solid #111;background:#e4e3de;padding:7px 10px;font-family:inherit;font-size:12px;text-transform:uppercase;margin-left:-1.5px}
+.te .acts button:hover{background:#111;color:#e4e3de}
+.te .acts button.go{background:#ff4f00;border-color:#111;color:#111}
+.te .more{padding:12px 0;font-size:12px;text-transform:uppercase}
+.te .more::before{content:"→ ";color:#ff4f00}
+.te .zero{padding:48px 0;text-align:center;border-bottom:1px solid #111}
+.te .zero h3{font-size:28px;margin:0;text-transform:uppercase}
+.te .zero p{color:#555;margin:6px 0 0}
+.te .mail{display:flex;align-items:center;gap:10px;border:1.5px dashed #111;padding:16px;margin-top:26px;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+.te .led{width:10px;height:10px;border-radius:50%;background:#ff4f00;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+.te .chips{display:flex;flex-wrap:wrap;margin:12px 0}
+.te .chip{border:1.5px solid #111;padding:6px 10px;font-size:12px;text-transform:uppercase;margin-right:-1.5px;margin-bottom:4px}
+.te .chip.on{background:#111;color:#e4e3de}
+.te .r{grid-template-columns:44px minmax(0,1fr) 90px 110px}
+
+/* ============ RAYCAST: oscuro con brillo ============ */
+.rc{background:#0b0b0d;color:#ececee;position:relative;overflow:hidden}
+.rc::before{content:"";position:absolute;inset:-200px -100px auto;height:520px;background:radial-gradient(ellipse at 30% 50%,rgba(255,99,99,.22),transparent 60%),radial-gradient(ellipse at 75% 40%,rgba(124,92,255,.22),transparent 60%);pointer-events:none}
+.rc .wrap{position:relative}
+.rc header{display:flex;align-items:center;gap:16px;padding:16px 0;flex-wrap:wrap}
+.rc .logo{display:flex;align-items:center;gap:10px;font-weight:600}
+.rc .logo i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#ff6363,#a35cff);display:block}
+.rc .search{flex:1 1 220px;max-width:360px;margin-left:auto;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:8px 12px;color:#8a8a93;font-size:14px;display:flex;justify-content:space-between}
+.rc kbd{font-family:Inter;font-size:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:1px 6px;color:#a1a1aa}
+.rc nav{display:flex;gap:4px;flex-wrap:wrap;width:100%}
+.rc nav span{padding:6px 12px;border-radius:8px;font-size:14px;color:#8a8a93}
+.rc nav span.on{background:rgba(255,255,255,.08);color:#fff}
+.rc h1{font-size:clamp(30px,5vw,44px);font-weight:600;letter-spacing:-.02em;margin:36px 0 4px;background:linear-gradient(90deg,#fff,#b9b9c3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rc .sub{color:#8a8a93;margin-bottom:26px}
+.rc .box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;margin-bottom:18px;backdrop-filter:blur(12px);overflow:hidden}
+.rc .boxh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;flex-wrap:wrap;gap:6px;font-size:14px}
+.rc .boxh b{font-weight:600}
+.rc .boxh span{color:#71717a;font-size:13px}
+.rc .cnt{background:linear-gradient(135deg,#ff6363,#a35cff);color:#fff;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:6px}
+.rc .it{display:grid;grid-template-columns:38px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 18px;border-top:1px solid rgba(255,255,255,.05)}
+.rc .it:hover,.rc .it.sel{background:rgba(255,255,255,.04)}
+.rc .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:700;color:#fff}
+.rc .t{font-weight:500}
+.rc .s{color:#71717a;font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc .today{font-size:10px;font-weight:700;color:#ff8a8a;letter-spacing:.08em;margin-right:6px}
+.rc .pill{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid}
+.rc .pill.probable{color:#4ade80;border-color:rgba(74,222,128,.3);background:rgba(74,222,128,.08)}
+.rc .pill.medio{color:#fbbf24;border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.08)}
+.rc .pill.poco{color:#f87171;border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.08)}
+.rc .acts{display:flex;gap:6px}
+.rc .acts button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#d4d4d8;border-radius:8px;padding:5px 10px;font-size:13px}
+.rc .acts button:hover{background:rgba(255,255,255,.12);color:#fff}
+.rc .acts button.go{background:linear-gradient(135deg,#ff6363,#c25cff);border-color:transparent;color:#fff}
+.rc .more{padding:12px 18px;border-top:1px solid rgba(255,255,255,.05);font-size:14px;color:#a1a1aa}
+.rc .zero{padding:50px 18px;text-align:center;border-top:1px solid rgba(255,255,255,.05)}
+.rc .zero h3{margin:0;font-size:26px;font-weight:600}
+.rc .zero p{color:#8a8a93;margin:6px 0 0}
+.rc .mail{padding:16px 18px;color:#71717a;font-size:14px}
+.rc .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 14px}
+.rc .chip{padding:5px 12px;border-radius:8px;font-size:13px;color:#a1a1aa;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.rc .chip.on{color:#fff;border-color:rgba(255,99,99,.5);background:rgba(255,99,99,.12)}
+.rc h2{font-size:22px;font-weight:600;margin:36px 0 12px}
+
+/* Móvil: las filas se apilan */
+@media(max-width:700px){
+  .sh .it,.rc .it{grid-template-columns:auto minmax(0,1fr)}
+  .sh .acts,.rc .acts,.rc .it .pill{grid-column:1/-1}
+  .te .it,.te .r{grid-template-columns:34px minmax(0,1fr)}
+  .te .it .fit,.te .acts{grid-column:2}
+  .te .hero{grid-template-columns:1fr}
+  .te nav span{padding:10px}
+}
+</style></head><body>
+<div class="switch">
+  <button data-s="sh" class="on">Superhuman</button>
+  <button data-s="te">Teenage Engineering</button>
+  <button data-s="rc">Raycast</button>
+  <button id="reset">↺ Reiniciar</button>
+  <span class="hint">Prueba los botones de cada oferta</span>
+</div>
+<div id="stage"></div>
+<script>
+// Datos de ejemplo (inventados) para ver cómo queda cada estilo
+const DATA=[
+  {id:1,c:"Frontier Developments",r:"Character Artist",l:"Cambridge, Reino Unido",m:"Híbrido",f:"probable",d:"HOY",n:"Pide ZBrush, Maya y XGen: encaja muy bien"},
+  {id:2,c:"Tequila Works",r:"3D Artist (Junior)",l:"Madrid, España",m:"Híbrido",f:"probable",d:"HOY",n:"Estilo realista, Unreal Engine"},
+  {id:3,c:"MercurySteam",r:"Environment Artist",l:"Madrid, España",m:"Presencial",f:"medio",d:"HOY",n:"Piden 3 años de experiencia"},
+  {id:4,c:"Ubisoft",r:"Character Artist Intern",l:"Barcelona, España",m:"Presencial",f:"medio",d:"15/11",n:"Prácticas de 6 meses"}
+];
+const RADAR=[
+  {c:"Frontier Developments",r:"Character Artist",d:"16/11",l:"Reino Unido",f:"probable"},
+  {c:"Novarama",r:"Environment Artist",d:"12/11",l:"España",f:"medio"},
+  {c:"CD Projekt Red",r:"Junior 3D Artist",d:"08/11",l:"Polonia",f:"poco"}
+];
+const FITL={probable:"Probable",medio:"Medio",poco:"Poco"},FITN={probable:3,medio:2,poco:1};
+const NAV=["Inicio","Candidaturas","Radar","Mi perfil","Agente IA"];
+const CHIPS=["Todas 23","España o remoto 14","Fuera de España 6","Prácticas 3","Sin revisar 5"];
+const COLORS=["#ff6363","#a35cff","#3b82f6","#22c55e"];
+let style="sh",items=DATA.slice(),sel=0;
+
+const navHtml=()=>NAV.map((x,i)=>`<span class="${i?"":"on"}">${x}</span>`).join("");
+const chipsHtml=()=>CHIPS.map((x,i)=>`<span class="chip ${i?"":"on"}">${x}</span>`).join("");
+
+const V={
+  sh(){
+    return `<div class="wrap">
+      <header><span class="logo">Panel</span><nav>${navHtml()}</nav></header>
+      <h1>Buenos días, <i>Rafa</i>.</h1>
+      <div class="sub">${items.length?`Tienes ${items.length} oferta${items.length>1?"s":""} esperando una decisión.`:"No queda nada pendiente."}</div>
+      <div class="box">
+        <div class="boxh"><b>Ofertas de hoy · ${items.length}</b><span>Últimos 3 días</span></div>
+        ${items.length?items.map((a,i)=>`<div class="it ${i===sel?"sel":""}" data-id="${a.id}">
+          <span class="dot ${a.f}" title="Encaje ${FITL[a.f]}"></span>
+          <div><div class="t">${a.d==="HOY"?'<span class="today">HOY</span>':""}${a.c} <em>· ${a.r}</em></div><div class="s">${a.l} · ${a.m} — ${a.n}</div></div>
+          <div class="acts"><button data-a="like">Me interesa <kbd>S</kbd></button><button data-a="ok">Aplicada <kbd>A</kbd></button><button data-a="del">Descartar <kbd>E</kbd></button></div>
+        </div>`).join("")+`<div class="more">5 ofertas más antiguas sin revisar → ver en el Radar</div>`
+        :`<div class="zero"><h3>Todo revisado.</h3><p>Disfruta del día. Mañana llegarán más.</p></div>`}
+      </div>
+      ${items.length?`<div class="keys"><span><kbd>↑</kbd> <kbd>↓</kbd> moverte</span><span><kbd>S</kbd> me interesa</span><span><kbd>A</kbd> aplicada</span><span><kbd>E</kbd> descartar</span><span><kbd>↵</kbd> abrir oferta</span></div>`:""}
+      <div class="box"><div class="boxh"><b>Correo</b><span>Próximamente</span></div><div class="mail">Aquí verás las respuestas de las empresas.</div></div>
+      <h2>Radar de ofertas</h2>
+      <div class="box"><div class="chips" style="padding-top:16px">${chipsHtml()}</div>
+        ${RADAR.map(a=>`<div class="it"><span class="dot ${a.f}"></span><div><div class="t">${a.c} <em>· ${a.r}</em></div><div class="s">${a.l}</div></div><span class="s">${a.d}</span></div>`).join("")}
+      </div><div style="height:40px"></div></div>`;
+  },
+  te(){
+    const fit=f=>`<span class="fit" title="Encaje ${FITL[f]}">${[1,2,3].map(k=>`<i class="${k<=FITN[f]?"f":""}"></i>`).join("")}</span>`;
+    return `<header><span class="logo">PANEL/EMPLEO</span><nav>${NAV.map((x,i)=>`<span class="${i?"":"on"}">0${i+1} ${x}</span>`).join("")}</nav></header>
+    <div class="wrap">
+      <div class="hero"><div><div class="lbl">16.11.2026 — buenos días</div><h1>Hola, Rafa.<br>Ofertas por revisar</h1></div><div class="big">${String(items.length).padStart(2,"0")}</div></div>
+      <div class="sect"><span>Ofertas hoy</span><span>Encaje ■■■ · últimos 3 días</span></div>
+      ${items.length?items.map((a,i)=>`<div class="it" data-id="${a.id}">
+        <span class="n">${String(i+1).padStart(2,"0")}</span>
+        <div><div class="t">${a.d==="HOY"?'<span class="today">HOY</span>':""}${a.c}</div><div class="s">${a.r} / ${a.l} / ${a.m}</div></div>
+        ${fit(a.f)}
+        <div class="acts"><button class="go" data-a="like">+ Interesa</button><button data-a="ok">✓ Aplicada</button><button data-a="del">× Descartar</button></div>
+      </div>`).join("")+`<div class="more">5 ofertas antiguas sin revisar</div>`
+      :`<div class="zero"><h3>00 pendientes</h3><p>Bandeja vacía. Buen trabajo.</p></div>`}
+      <div class="mail"><span class="led"></span>Correo — en desarrollo</div>
+      <div class="sect"><span>Radar de ofertas</span><span>Orden: fecha ↓</span></div>
+      <div class="chips">${chipsHtml()}</div>
+      ${RADAR.map((a,i)=>`<div class="it r"><span class="n">${String(i+1).padStart(2,"0")}</span><div><div class="t">${a.c}</div><div class="s">${a.r} / ${a.l}</div></div>${fit(a.f)}<span class="s">${a.d}</span></div>`).join("")}
+      <div style="height:40px"></div></div>`;
+  },
+  rc(){
+    return `<div class="wrap">
+      <header><span class="logo"><i></i>Panel de empleo</span><span class="search">Buscar ofertas, empresas… <kbd>Ctrl K</kbd></span><nav>${navHtml()}</nav></header>
+      <h1>Buenos días, Rafa</h1>
+      <div class="sub">${items.length?`${items.length} ofertas nuevas desde ayer.`:"Todo al día."}</div>
+      <div class="box">
+        <div class="boxh"><b>Ofertas de hoy<span class="cnt">${items.length}</span></b><span>Últimos 3 días · ordenadas por encaje</span></div>
+        ${items.length?items.map((a,i)=>`<div class="it ${i===sel?"sel":""}" data-id="${a.id}">
+          <span class="ico" style="background:linear-gradient(135deg,${COLORS[i%4]},#1f1f25)">${a.c[0]}</span>
+          <div><div class="t">${a.d==="HOY"?'<span class="today">HOY</span>':""}${a.c} · ${a.r}</div><div class="s">${a.l} · ${a.m} — ${a.n}</div></div>
+          <span class="pill ${a.f}">${FITL[a.f]}</span>
+          <div class="acts"><button class="go" data-a="like">Me interesa</button><button data-a="ok">Aplicada</button><button data-a="del">Descartar</button></div>
+        </div>`).join("")+`<div class="more">5 ofertas más antiguas sin revisar →</div>`
+        :`<div class="zero"><h3>✨ Todo revisado</h3><p>Mañana a primera hora llegarán más.</p></div>`}
+      </div>
+      <div class="box"><div class="boxh"><b>Correo</b><span>Próximamente</span></div><div class="mail">Aquí verás las respuestas de las empresas.</div></div>
+      <h2>Radar de ofertas</h2>
+      <div class="box"><div class="chips" style="padding-top:16px">${chipsHtml()}</div>
+        ${RADAR.map((a,i)=>`<div class="it"><span class="ico" style="background:linear-gradient(135deg,${COLORS[(i+1)%4]},#1f1f25)">${a.c[0]}</span><div><div class="t">${a.c} · ${a.r}</div><div class="s">${a.l} · ${a.d}</div></div><span class="pill ${a.f}">${FITL[a.f]}</span><span></span></div>`).join("")}
+      </div><div style="height:40px"></div></div>`;
+  }
+};
+
+function draw(){
+  sel=Math.min(sel,Math.max(0,items.length-1));
+  document.getElementById("stage").innerHTML=`<div class="m ${style}">${V[style]()}</div>`;
+  document.querySelectorAll(".switch [data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===style));
+  document.querySelectorAll("#stage .it[data-id] [data-a]").forEach(b=>b.onclick=()=>act(+b.closest(".it").dataset.id));
+}
+function act(id){items=items.filter(a=>a.id!==id);draw()}
+document.querySelectorAll(".switch [data-s]").forEach(b=>b.onclick=()=>{style=b.dataset.s;draw()});
+document.getElementById("reset").onclick=()=>{items=DATA.slice();sel=0;draw()};
+// Atajos de teclado (como en Superhuman): ↑ ↓ para moverte, S / A / E para decidir
+document.addEventListener("keydown",e=>{
+  if(!items.length)return;
+  if(e.key==="ArrowDown"){sel=Math.min(sel+1,items.length-1);draw();e.preventDefault()}
+  else if(e.key==="ArrowUp"){sel=Math.max(sel-1,0);draw();e.preventDefault()}
+  else if("sae".includes(e.key.toLowerCase())&&e.key.length===1)act(items[sel].id);
+});
+draw();
+</script>
+</body></html>

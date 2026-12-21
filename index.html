@@ -168,7 +168,8 @@ a.olink:hover{text-decoration:underline}
 
 /* ===== Etiquetas ===== */
 .pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--violet) 14%,transparent);color:var(--purple);font-weight:550;white-space:nowrap;line-height:1.5}
-.pill.ok,.stsel.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.pill.ok,.pill.area{font-size:11px;padding:1px 7px;margin-left:6px;vertical-align:1px}.pill.a3d{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}.pill.aprog{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.stsel.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
 .pill.warn,.stsel.warn{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
 .pill.bad,.stsel.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
 .pill.info,.stsel.info{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
@@ -341,8 +342,9 @@ section.sec{margin:0 0 28px} /* solo las secciones: .btn.sec es otra cosa */
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="root"></div><script id="data" type="application/json">{"v": 3, "rev": 1, "profile": {"name": "", "nick": "", "headline": "", "location": "", "modality": "Híbrido", "langs": [], "targetRoles": [], "skills": [], "education": "", "experience": "", "portfolio": "", "notes": ""}, "apps": [], "rules": []}</script><script id="app">"use strict";
 /* ===== Constantes ===== */
-const STAGES=["Preparando","Sin respuesta","Respondida","Entrevista","Prueba técnica","Oferta","Rechazada"];
-const RESP=["Respondida","Entrevista","Prueba técnica","Oferta"];
+const STAGES=["Preparando","Sin respuesta","Respondida","Entrevista","Prueba técnica","Oferta","Aceptada","Rechazada"];
+// Cuenta como respondida cualquier contestación de la empresa, también un rechazo
+const RESP=["Respondida","Entrevista","Prueba técnica","Oferta","Aceptada","Rechazada"];
 const MODS=["Remoto","Híbrido","Presencial"];
 const FITS=[["poco","Poco"],["medio","Medio"],["probable","Probable"]];
 const $=id=>document.getElementById(id);
@@ -401,7 +403,7 @@ function migrateSearch(){
 function normalize(){S.profile.langs=S.profile.langs||[];S.rev=S.rev||0;migrateSearch();S.discarded=Array.isArray(S.discarded)?S.discarded:[];S.apps.forEach(a=>{if(a.country===undefined)a.country=""})}
 normalize();
 let chat=[];try{chat=JSON.parse(ss("chat")||"[]")}catch(e){}
-let filt=Object.assign({q:"",st:"all",mod:"all",fit:"all",country:"all",city:"all"},(()=>{try{return JSON.parse(ss("filt")||"{}")}catch(e){return{}}})());
+let filt=Object.assign({q:"",st:"all",area:"all",mod:"all",fit:"all",country:"all",city:"all"},(()=>{try{return JSON.parse(ss("filt")||"{}")}catch(e){return{}}})());
 function saveFilt(){ss("filt",JSON.stringify(filt))}
 let busy=false;
 
@@ -748,7 +750,8 @@ function buildPrompt(){
   L.push("## FORMATO DE LA RESPUESTA");
   L.push("Primero, un resumen legible agrupado en esos tres apartados: empresa, puesto, ciudad y país, modalidad, encaje y una línea con el motivo.");
   L.push("Después, un único bloque de código JSON con todas las ofertas, para pegarlo en mi panel. Es una lista de objetos con esta forma exacta:");
-  L.push('[{"company":"","role":"","url":"","country":"","city":"","modality":"","fit":"","kind":"","notes":""}]');
+  L.push('[{"company":"","role":"","url":"","country":"","city":"","modality":"","fit":"","kind":"","area":"","notes":""}]');
+  L.push('- area: "3D" (también miniaturas e impresión 3D) o "Programación".');
   L.push("- country: nombre del país en español.");
   L.push('- modality: solo "Remoto", "Híbrido" o "Presencial" (o "" si no lo sabes).');
   L.push('- fit: "medio" o "probable", según lo bien que encaja con mi perfil.');
@@ -911,7 +914,7 @@ function modPill(m){
   const k=m==="Remoto"?"m-remoto":m==="Híbrido"?"m-hibrido":"m-presencial";
   return `<span class="pill ${k}">${esc(m)}</span>`;
 }
-function stageClass(s){return s==="Sin respuesta"?"neutral":s==="Rechazada"?"bad":"info"} // "Sin respuesta" es lo normal: neutro, no ámbar
+function stageClass(s){return s==="Sin respuesta"?"neutral":s==="Rechazada"?"bad":s==="Aceptada"?"ok":"info"} // "Sin respuesta" es lo normal: neutro, no ámbar
 function fitFromMatch(m){return m>=70?"probable":m>=45?"medio":"poco"}
 function rulesText(){return S.rules.length?"Reglas definidas por el usuario (síguelas siempre):\n- "+S.rules.join("\n- "):"Sin reglas personalizadas."}
 function profileText(){
@@ -932,7 +935,8 @@ function counts(){
     sent:apps.length,
     resp:apps.filter(a=>RESP.includes(a.stage)).length,
     wait:apps.filter(a=>a.stage==="Sin respuesta").length,
-    rej:apps.filter(a=>a.stage==="Rechazada").length
+    rej:apps.filter(a=>a.stage==="Rechazada").length,
+    acc:apps.filter(a=>a.stage==="Aceptada").length
   };
 }
 
@@ -1163,7 +1167,7 @@ function greeting(){
   const h=new Date().getHours();
   return h<13?"Buenos días":h<20?"Buenas tardes":"Buenas noches";
 }
-const STAGE_OPTS=[["all","Estado: todos"],["Sin respuesta","Sin respuesta"],["__resp","Respondidas (cualquier avance)"],["Respondida","Respondida"],["Entrevista","Entrevista"],["Prueba técnica","Prueba técnica"],["Oferta","Oferta"],["Rechazada","Rechazada"],["Preparando","Preparando"]];
+const STAGE_OPTS=[["all","Estado: todos"],["Sin respuesta","Sin respuesta"],["__resp","Respondidas (incluye rechazos)"],["Respondida","Respondida"],["Entrevista","Entrevista"],["Prueba técnica","Prueba técnica"],["Oferta","Oferta"],["Aceptada","Aceptada"],["Rechazada","Rechazada"],["Preparando","Preparando"]];
 function opts(list,cur){return list.map(o=>`<option value="${esc(o[0])}" ${o[0]===cur?"selected":""}>${esc(o[1])}</option>`).join("")}
 function renderBoard(){
   const c=counts(),pct=n=>c.sent?Math.round(100*n/c.sent)+"% del total":"";
@@ -1174,7 +1178,7 @@ function renderBoard(){
   const inCountry=a=>filt.country==="all"||(filt.country==="__none"?!a.country:a.country===filt.country);
   const cities=[...new Set(S.apps.filter(a=>!a.radar&&a.city&&inCountry(a)).map(a=>a.city))].sort((x,y)=>x.localeCompare(y,"es"));
   // Filtros: plegados salvo que haya alguno activo o los hayas abierto tú
-  const nAct=["st","mod","fit","country","city"].filter(k=>filt[k]!=="all").length;
+  const nAct=["st","area","mod","fit","country","city"].filter(k=>filt[k]!=="all").length;
   const fOpen=nAct>0||ss("fopen")==="1";
   // Si ninguna candidatura tiene encaje valorado, la columna "Encaje" sobra
   $("t-board").classList.toggle("nofit",!S.apps.some(a=>!a.radar&&a.fit));
@@ -1189,6 +1193,7 @@ function renderBoard(){
     <button class="stat click ${filt.st==="__resp"?"on":""}" data-st="__resp" aria-pressed="${filt.st==="__resp"}"><b>${c.resp}</b><span>Respondidas</span><small>${pct(c.resp)}</small></button>
     <button class="stat click ${filt.st==="Sin respuesta"?"on":""}" data-st="Sin respuesta" aria-pressed="${filt.st==="Sin respuesta"}"><b>${c.wait}</b><span>Sin contestar</span><small>${pct(c.wait)}</small></button>
     <button class="stat click ${filt.st==="Rechazada"?"on":""}" data-st="Rechazada" aria-pressed="${filt.st==="Rechazada"}"><b>${c.rej}</b><span>Rechazadas</span><small>${pct(c.rej)}</small></button>
+    <button class="stat click ${filt.st==="Aceptada"?"on":""}" data-st="Aceptada" aria-pressed="${filt.st==="Aceptada"}"><b>${c.acc}</b><span>Aceptadas</span><small>${pct(c.acc)}</small></button>
   </div>
   <section class="panel inprog" aria-labelledby="progTitle">
     <div class="panelh"><h3 id="progTitle">En curso <span class="count" id="progCount">0</span></h3><span class="muted">Entrevistas, pruebas y ofertas: lo que necesita tu atención</span></div>
@@ -1204,6 +1209,7 @@ function renderBoard(){
   </div>
   <div class="fpanel ${fOpen?"":"hidden"}" id="fPanel">
     <select class="filt" id="fSt">${opts(STAGE_OPTS,filt.st)}</select>
+    <select class="filt" id="fArea" aria-label="Área">${opts([["all","Área: todas"],["3D","3D"],["Programación","Programación"]],filt.area||"all")}</select>
     <select class="filt" id="fMod">${opts([["all","Modalidad: todas"],["Remoto","Remoto"],["Híbrido","Híbrido"],["Presencial","Presencial"],["__none","Sin indicar"]],filt.mod)}</select>
     <select class="filt" id="fFit">${opts([["all","Encaje: todos"],["probable","Probable"],["medio","Medio"],["poco","Poco"],["__none","Sin valorar"]],filt.fit)}</select>
     <select class="filt" id="fCountry">${opts([["all","País: todos"]].concat(countries.map(x=>[x,x])).concat([["__none","Sin indicar"]]),filt.country)}</select>
@@ -1215,9 +1221,9 @@ function renderBoard(){
     </div>
   </section>`;
   $("q").addEventListener("input",e=>{filt.q=e.target.value;saveFilt();renderRows()});
-  [["fSt","st"],["fMod","mod"],["fFit","fit"],["fCity","city"]].forEach(p=>$(p[0]).addEventListener("change",e=>{filt[p[1]]=e.target.value;saveFilt();renderRows()}));
+  [["fSt","st"],["fArea","area"],["fMod","mod"],["fFit","fit"],["fCity","city"]].forEach(p=>$(p[0]).addEventListener("change",e=>{filt[p[1]]=e.target.value;saveFilt();renderRows()}));
   $("fCountry").addEventListener("change",e=>{filt.country=e.target.value;filt.city="all";saveFilt();renderBoard()});
-  $("fClear").onclick=()=>{filt={q:"",st:"all",mod:"all",fit:"all",country:"all",city:"all"};saveFilt();renderBoard()};
+  $("fClear").onclick=()=>{filt={q:"",st:"all",area:"all",mod:"all",fit:"all",country:"all",city:"all"};saveFilt();renderBoard()};
   $("fToggle").onclick=()=>{const p=$("fPanel"),open=p.classList.toggle("hidden")===false;ss("fopen",open?"1":"0");$("fToggle").setAttribute("aria-expanded",open)};
   $("t-board").querySelectorAll(".stat.click").forEach(el=>el.onclick=()=>{filt.st=el.dataset.st;saveFilt();renderBoard()});
   $("newApp").onclick=()=>openApp(null,false);
@@ -1230,7 +1236,7 @@ function uiSet(k,v){try{const o=JSON.parse(localStorage.getItem("panel-empleo-ui
 const closedCls=k=>uiGet(k)?"closed":"";
 const ORDER={"Oferta":0,"Prueba técnica":1,"Entrevista":2,"Respondida":3,"Preparando":4};
 function renderInProg(){
-  const list=S.apps.filter(a=>!a.radar&&a.stage!=="Sin respuesta"&&a.stage!=="Rechazada")
+  const list=S.apps.filter(a=>!a.radar&&a.stage!=="Sin respuesta"&&a.stage!=="Rechazada"&&a.stage!=="Aceptada")
     .sort((x,y)=>((ORDER[x.stage]==null?9:ORDER[x.stage])-(ORDER[y.stage]==null?9:ORDER[y.stage]))||byNewest(x,y));
   $("progCount").textContent=list.length;
   $("progCount").classList.toggle("zero0",!list.length);
@@ -1242,6 +1248,7 @@ function renderInProg(){
 function passFilter(a){
   if(filt.st==="__resp"){if(!RESP.includes(a.stage))return false}
   else if(filt.st!=="all"&&a.stage!==filt.st)return false;
+  if(filt.area&&filt.area!=="all"&&areaOf(a)!==filt.area)return false;
   if(filt.mod!=="all"&&(filt.mod==="__none"?a.modality:a.modality!==filt.mod))return false;
   if(filt.fit!=="all"&&(filt.fit==="__none"?a.fit:a.fit!==filt.fit))return false;
   if(filt.country!=="all"&&(filt.country==="__none"?a.country:a.country!==filt.country))return false;
@@ -1254,7 +1261,7 @@ const place=a=>[a.city,a.country].filter(Boolean).join(", ")||"—"; // ciudad y
 function rowHtml(a){
   const last=`<select data-stage class="stsel ${stageClass(a.stage)}" aria-label="Estado de ${esc(a.company)}">${STAGES.map(s=>`<option ${s===a.stage?"selected":""}>${s}</option>`).join("")}</select>`;
   return `<div class="ritem" data-id="${a.id}" tabindex="0" aria-label="${esc((a.company||"Sin empresa")+" · "+(a.role||""))}: abrir ficha">
-    <div class="c-main">${tile(a.company)}<div><b>${esc(a.company||"Sin empresa")}</b><span>${esc(a.role||"—")}</span></div></div>
+    <div class="c-main">${tile(a.company)}<div><div class="c-name"><b>${esc(a.company||"Sin empresa")}</b>${areaPill(a)}</div><span>${esc(a.role||"—")}</span></div></div>
     <div class="c-place">${esc(place(a))}</div>
     <div class="c-mod">${modPill(a.modality)}</div>
     <div class="c-date">${fmt(a.date)}</div>
@@ -1306,8 +1313,17 @@ function radarGroup(a){
   if(a.country&&(a.modality==="Presencial"||a.modality==="Híbrido"))return "fuera";
   return "otros";
 }
+/* Área de la oferta: 3D (incluye miniaturas e impresión 3D) o Programación */
+const AREAS=["3D","Programación"];
+const PROG_RE=/\b(programador|programmer|developer|desarrollador|frontend|front-end|backend|back-end|full[- ]?stack|software engineer|gameplay engineer|web dev)\b/i;
+function areaOf(a){
+  if(AREAS.includes(a.area))return a.area;
+  if(/PROGRAMACI[ÓO]N/.test(a.notes||"")||PROG_RE.test(a.role||""))return "Programación";
+  return "3D";
+}
+const areaPill=a=>{const x=areaOf(a);return `<span class="pill area ${x==="3D"?"a3d":"aprog"}">${x}</span>`};
 const RCHIPS=[["all","Todas"],["liked","Me interesan"],["esp","España o remoto"],["fuera","Fuera de España"],["practicas","Prácticas"],["otros","Sin clasificar"],["nuevas","Sin revisar"]];
-let rv=Object.assign({sort:"date",g:"all"},(()=>{try{return JSON.parse(ss("rv")||"{}")}catch(e){return{}}})());
+let rv=Object.assign({sort:"date",g:"all",area:"all"},(()=>{try{return JSON.parse(ss("rv")||"{}")}catch(e){return{}}})());
 const RHEAD='<div class="lhead rhead"><div>Empresa y puesto</div><div>Encaje</div><div>Lugar</div><div>Modalidad</div><div>Fecha</div><div></div></div>';
 let radarAllNew=false; // si todas están sin revisar, marcarlas no aporta nada
 function radarRow(a){
@@ -1315,7 +1331,7 @@ function radarRow(a){
   const dot=!a.liked&&isUnseen(a)&&!radarAllNew&&rv.g!=="nuevas"?'<span class="newdot" title="Sin revisar" role="img" aria-label="Sin revisar"></span>':"";
   const tag=a.liked?'<span class="pill">Me interesa</span>':"";
   return `<div class="ritem rrow" data-id="${a.id}" tabindex="0" aria-label="${esc((a.company||"Sin empresa")+" · "+(a.role||""))}: abrir ficha">
-    <div class="c-main">${tile(a.company)}<div><div class="c-name">${dot}<b>${esc(a.company||"Sin empresa")}</b>${tag}</div><span>${esc(a.role||"—")}</span></div></div>
+    <div class="c-main">${tile(a.company)}<div><div class="c-name">${dot}<b>${esc(a.company||"Sin empresa")}</b>${areaPill(a)}${tag}</div><span>${esc(a.role||"—")}</span></div></div>
     <div class="c-fit">${fitPill(a.fit)}</div>
     <div class="c-place">${esc(place(a))}</div>
     <div class="c-mod">${modPill(a.modality)}</div>
@@ -1331,7 +1347,7 @@ function renderRadar(){
   if(rv.g!=="all"&&!n[rv.g])rv.g="all";
   const byDate=byNewest; // "más recientes" = lo último que entró en el radar
   const order=rv.sort==="fit"?(x,y)=>((FITN[y.fit]||0)-(FITN[x.fit]||0))||byDate(x,y):byDate;
-  const list=all.filter(a=>rv.g==="all"||(rv.g==="liked"?a.liked:rv.g==="nuevas"?isUnseen(a):radarGroup(a)===rv.g))
+  const list=all.filter(a=>(rv.area==="all"||!rv.area||areaOf(a)===rv.area)).filter(a=>rv.g==="all"||(rv.g==="liked"?a.liked:rv.g==="nuevas"?isUnseen(a):radarGroup(a)===rv.g))
     .sort((x,y)=>(!!y.liked-!!x.liked)||order(x,y)); // las que te interesan, siempre arriba
   $("t-radar").innerHTML=`
   <div class="row" style="justify-content:space-between;margin-bottom:12px">
@@ -1341,12 +1357,14 @@ function renderRadar(){
   </div>
   <div class="toolbar" style="justify-content:space-between">
     <div class="chips">${RCHIPS.filter(c=>c[0]==="all"||n[c[0]]||["esp","fuera","practicas"].includes(c[0])).map(c=>`<button class="chip ${rv.g===c[0]?"on":""}" data-g="${c[0]}">${c[1]} ${n[c[0]]}</button>`).join("")}</div>
-    <select class="filt" id="rSort" style="width:auto;padding:5px 8px;font-size:13px" aria-label="Ordenar ofertas">${opts([["date","Ordenar: más recientes"],["fit","Ordenar: mejor encaje"]],rv.sort)}</select>
+    <div class="row" style="gap:6px"><select class="filt" id="rArea" style="width:auto;padding:5px 8px;font-size:13px" aria-label="Área">${opts([["all","Área: todas"],["3D","Solo 3D"],["Programación","Solo programación"]],rv.area||"all")}</select>
+    <select class="filt" id="rSort" style="width:auto;padding:5px 8px;font-size:13px" aria-label="Ordenar ofertas">${opts([["date","Ordenar: más recientes"],["fit","Ordenar: mejor encaje"]],rv.sort)}</select></div>
   </div>`+
   (list.length?RHEAD+'<div id="rList">'+list.map(radarRow).join("")+'</div>':'<div class="card muted">No hay ofertas en este apartado.</div>');
   const keep=()=>{ss("rv",JSON.stringify(rv));renderRadar()};
   $("t-radar").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{rv.g=b.dataset.g;keep()});
   $("rSort").onchange=e=>{rv.sort=e.target.value;keep()};
+  $("rArea").onchange=e=>{rv.area=e.target.value;keep()};
   $("newOffer").onclick=()=>openApp(null,true);
   $("impOffers").onclick=openImport;
   if(list.length)wireRows($("rList"),true);
@@ -1396,7 +1414,7 @@ function importOffers(text){
     const a={id:uid(),addedAt:t0+(data.length-ix),company:String(o.company||"").trim(),role:String(o.role||"").trim(),city:String(o.city||"").trim(),country:String(o.country||"").trim(),
       modality:MODS.includes(o.modality)?o.modality:"",date:/^\d{4}-\d{2}-\d{2}$/.test(o.date||"")?o.date:todayISO(),
       fit:["poco","medio","probable"].includes(o.fit)?o.fit:"",stage:"Preparando",url:String(o.url||"").trim(),email:"",notes:String(o.notes||""),desc:"",
-      match:null,analysis:null,radar:true,inbox:todayISO(),kind:["practicas","no"].includes(o.kind)?o.kind:"",events:[{d:todayISO(),t:"Importada de una búsqueda con Claude"}]};
+      match:null,analysis:null,radar:true,inbox:todayISO(),kind:["practicas","no"].includes(o.kind)?o.kind:"",area:AREAS.includes(o.area)?o.area:"",events:[{d:todayISO(),t:"Importada de una búsqueda con Claude"}]};
     if(S.discarded.some(d=>(a.url&&d.u&&d.u===keyU(a.url))||d.k===keyR(a))){skipped++;return}
     if(S.apps.some(x=>a.url&&x.url&&keyU(a.url)===keyU(x.url))){dup++;return}
     const same=S.apps.filter(x=>keyR(x)===keyR(a));
@@ -1442,6 +1460,7 @@ function openApp(id,radar){
     d.url=$("f-url").value.trim();d.email=$("f-email").value.trim();
     d.desc=$("f-desc").value;d.notes=$("f-notes").value;
     const kd=$("f-kind");if(kd)d.kind=kd.value;
+    d.area=$("f-area").value;
     const st=$("f-stage");
     if(st&&st.value!==d.stage){d.stage=st.value;d.events.push({d:todayISO(),t:"Estado → "+d.stage})}
   };
@@ -1472,6 +1491,7 @@ function openApp(id,radar){
           <div><label>País</label><input id="f-country" value="${esc(d.country)}"></div>
           <div><label>Modalidad</label><select id="f-mod"><option value="">—</option>${MODS.map(m=>`<option ${m===d.modality?"selected":""}>${m}</option>`).join("")}</select></div>
           <div><label>Fecha</label><input type="date" id="f-date" value="${esc(d.date)}"></div>
+          <div><label>Área</label><select id="f-area"><option value="">Automático (${areaOf(Object.assign({},d,{area:""}))})</option>${AREAS.map(x=>`<option ${x===d.area?"selected":""}>${x}</option>`).join("")}</select></div>
           <div><label>Correo de contacto</label><input id="f-email" value="${esc(d.email)}"></div>
           ${d.radar?`<div><label>¿Es de prácticas?</label><select id="f-kind"><option value="">Automático (según el puesto)</option><option value="practicas" ${d.kind==="practicas"?"selected":""}>Sí, es de prácticas</option><option value="no" ${d.kind==="no"?"selected":""}>No es de prácticas</option></select></div>`:""}
         </div>
